@@ -20,7 +20,15 @@
 
 EuphoriaDB is a hand-built relational database management system written in Go. It follows the layered design popularized by *Database Design and Implementation* (Edward Sciore's SimpleDB), where each package builds on the one below it — from raw disk blocks all the way up to a SQL query planner.
 
-The project is a work in progress, built as a deep dive into how databases actually work under the hood: file management, logging, buffering, transactions, record layout, query processing, parsing, and planning.
+The project is a work in progress, built as a deep dive into how databases actually work under the hood: 
+ - File management, 
+ - Logging, 
+ - Buffering, 
+ - Transactions, 
+ - Record layout, 
+ - Query Processing, 
+ - Parsing, 
+ - and Planning.
 
 ## Architecture
 
@@ -49,10 +57,10 @@ Each layer only depends on the layers beneath it, which keeps the codebase easy 
 
 The basic engine above is intentionally simple and not optimized. The following are planned to make query processing more efficient:
 
-- **index** — static hash and B-tree indexes, plus parser/planner support for using them
-- **materialize** — materialize, sort, group-by, and merge-join operators
-- **multibuffer** — multi-buffer sort and product operators for better buffer utilization
-- **opt** — a heuristic-based query optimizer
+- **index** — Static hash and B-tree indexes, plus parser/planner support for using them
+- **materialize** — Materialize, sort, group-by, and merge-join operators
+- **multibuffer** — Multi-buffer sort and product operators for better buffer utilization
+- **opt** — A heuristic-based query optimizer
 
 ## Getting started
 
@@ -64,6 +72,7 @@ The basic engine above is intentionally simple and not optimized. The following 
 
 ```bash
 git clone https://github.com/nikhilbhatia08/EuphoriaDB.git
+
 cd EuphoriaDB
 ```
 
@@ -79,7 +88,7 @@ go build ./...
 go run ./examples/example1
 ```
 
-## Project status
+## Project Status
 
 EuphoriaDB is under active development. Core storage, transaction, record, and query layers are in place; indexing, optimized operators, and the cost-based optimizer are still being built out. Expect breaking changes as the project evolves.
 
