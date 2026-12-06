@@ -11,16 +11,24 @@
 <p align="center">
   <a href="https://github.com/nikhilbhatia08/EuphoriaDB/actions"><img src="https://img.shields.io/badge/build-passing-brightgreen" alt="build status"></a>
   <img src="https://img.shields.io/badge/go-1.2x-00ADD8?logo=go&logoColor=white" alt="go version">
-  <img src="https://img.shields.io/badge/status-in%20progress-yellow" alt="status">
+  <img src="https://img.shields.io/badge/build-passing-brightgreen" alt="status">
 </p>
 
 ---
 
 ## About
 
-EuphoriaDB is a hand-built relational database management system written in Go. It follows the layered design popularized by *Database Design and Implementation* (Edward Sciore's SimpleDB), where each package builds on the one below it — from raw disk blocks all the way up to a SQL query planner.
+EuphoriaDB is a relational database management system built from scratch in Go. Inspired by Edward Sciore's *Database Design and Implementation* and its SimpleDB architecture, it is organized in layers—from file and buffer management through transactions and records to SQL parsing and query planning.
 
-The project is a work in progress, built as a deep dive into how databases actually work under the hood: file management, logging, buffering, transactions, record layout, query processing, parsing, and planning.
+The project is a work in progress, built as a deep dive into how databases actually work under the hood: 
+ - File management, 
+ - Logging, 
+ - Buffering, 
+ - Transactions, 
+ - Record layout, 
+ - Query Processing, 
+ - Parsing, 
+ - and Planning.
 
 ## Architecture
 
@@ -49,10 +57,10 @@ Each layer only depends on the layers beneath it, which keeps the codebase easy 
 
 The basic engine above is intentionally simple and not optimized. The following are planned to make query processing more efficient:
 
-- **index** — static hash and B-tree indexes, plus parser/planner support for using them
-- **materialize** — materialize, sort, group-by, and merge-join operators
-- **multibuffer** — multi-buffer sort and product operators for better buffer utilization
-- **opt** — a heuristic-based query optimizer
+- **index** — Static hash and B-tree indexes, plus parser/planner support for using them
+- **materialize** — Materialize, sort, group-by, and merge-join operators
+- **multibuffer** — Multi-buffer sort and product operators for better buffer utilization
+- **opt** — A heuristic-based query optimizer
 
 ## Getting started
 
@@ -64,6 +72,7 @@ The basic engine above is intentionally simple and not optimized. The following 
 
 ```bash
 git clone https://github.com/nikhilbhatia08/EuphoriaDB.git
+
 cd EuphoriaDB
 ```
 
@@ -79,18 +88,18 @@ go build ./...
 go run ./examples/example1
 ```
 
-## Project status
+## Project Status
 
-EuphoriaDB is under active development. Core storage, transaction, record, and query layers are in place; indexing, optimized operators, and the cost-based optimizer are still being built out. Expect breaking changes as the project evolves.
+EuphoriaDB is under active development, with the core storage, transaction, record, and query layers in place. A hash index implementation is available; B-tree indexing, more efficient query operators, and a query optimizer remain in progress. Expect the API and behavior to change as development continues.
 
 ## Contributing
 
-Issues and pull requests are welcome. If you're interested in database internals and want to help build out indexing, optimization, or the SQL layer, feel free to open an issue to discuss.
+Contributions are welcome. Open an issue to report a bug or discuss a proposed change, and submit a pull request for fixes or features. Work on indexing, query optimization, and SQL support is especially welcome.
 
 ## License
 
-No license has been specified yet for this repository. Until one is added, please contact the repository owner before reusing this code.
+This repository currently has no license. Contact the repository owner before using, copying, modifying, or distributing this code.
 
 ## Acknowledgements
 
-The overall architecture is heavily inspired by the SimpleDB design described in *Database Design and Implementation* by Edward Sciore.
+EuphoriaDB's layered architecture draws inspiration from the SimpleDB design in Edward Sciore's *Database Design and Implementation*. The book has been a valuable guide to the project's storage, transaction, record, and query layers.
